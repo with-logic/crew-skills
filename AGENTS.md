@@ -44,9 +44,11 @@ and downloaded copies ignored. Do not commit a file under `.agents/skills/` or
 repository is public. Do not discard a lock change yourself. When the user
 asked you to open or update the pull request, commit it in a separate commit on
 the branch that pull request is, or will be, opened from, never on `main`, so
-that reviewers see it. Stage it by path. Otherwise leave it in the working tree
-and report it; the human author commits it for review or discards it after the
-review. Do not refresh while reviewers run. Do not add a script or workflow to this repository that downloads
+that reviewers see it. Commit only that file, with
+`git commit --only -- .crewrc.lock`, so that other staged files stay out of the
+commit. Otherwise leave it in the working tree and report it; the human author
+commits it for review or discards it after the review. Do not refresh while
+reviewers run. Do not add a script or workflow to this repository that downloads
 or selects review skills. The one exception is the hosted review workflow: it passes the source App
 credentials that Pipeline uses to read `with-logic/skills`: the variable
 `PIPELINE_SOURCE_APP_CLIENT_ID` and the secret `PIPELINE_SOURCE_APP_PRIVATE_KEY`.
