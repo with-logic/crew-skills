@@ -115,10 +115,11 @@ retains the locked revision; `--latest` can advance it. Each refresh runs the
 current `main` of `with-logic/skills` immediately. No one in this repository
 reviews that revision first, so the local review trusts the maintainers of
 `with-logic/skills`. The lock records the revision that ran. The agent does not
-discard a lock advance. The author commits it in the pull request under review,
-so that reviewers see it, or discards it after the review with
-`git restore .crewrc.lock`. After a discard, the installed copies are newer than
-the lock until the next `crew install`. If `.crewrc.lock` conflicts with the
-base branch, keep the base branch's lock; the next refresh can advance it again.
+discard a lock advance; `AGENTS.md` says when the agent commits it. Otherwise
+the author commits it in the pull request under review, so that reviewers see
+it, or discards it after the review with `git restore .crewrc.lock`. After a
+discard, the installed copies are newer than the lock until the next
+`crew install`. If `.crewrc.lock` conflicts with the base branch, keep the base
+branch's lock; the next refresh can advance it again.
 Downloaded project skills stay ignored. They are not skills of this tap: the
 skills that this tap publishes are the top-level directories.
